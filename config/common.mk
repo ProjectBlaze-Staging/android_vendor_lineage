@@ -158,11 +158,15 @@ PRODUCT_PACKAGES += \
 endif
 
 PRODUCT_PACKAGES += \
-    LineageSettingsProvider \
+    LineageSettingsProvider
+
+ifeq ($(wildcard vendor/blaze/config/ota.mk),)
+PRODUCT_PACKAGES += \
     Updater
 
 PRODUCT_COPY_FILES += \
     vendor/lineage/prebuilt/common/etc/init/init.lineage-updater.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-updater.rc
+endif
 
 # Config
 PRODUCT_PACKAGES += \
@@ -305,9 +309,16 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/crowdin/overlay
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/lineage/build/target/product/security/lineage
 
+ifeq ($(wildcard vendor/blaze/config/version.mk),)
 include vendor/lineage/config/version.mk
+endif
 
 -include vendor/lineage-priv/keys/keys.mk
 
 -include $(WORKSPACE)/build_env/image-auto-bits.mk
 -include vendor/lineage/config/partner_gms.mk
+
+# BlazeAOSP compatibility hook for unmodified lineage_<device> device trees
+ifeq ($(IS_BLAZE_BUILD),)
+$(call inherit-product-if-exists, vendor/blaze/config/blaze_base.mk)
+endif
