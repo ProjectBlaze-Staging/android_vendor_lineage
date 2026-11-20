@@ -25,7 +25,7 @@ TARGET_NO_KERNEL_OVERRIDE := true
 PRODUCT_NAME := lineage_gsi_arm64
 PRODUCT_DEVICE := generic_arm64
 
-PRODUCT_SYSTEM_PROPERTIES += \
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.blaze.is_gsi=true
 
 PRODUCT_PACKAGES += \
