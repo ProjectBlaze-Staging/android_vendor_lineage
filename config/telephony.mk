@@ -7,9 +7,11 @@ endif
 PRODUCT_PACKAGES += \
     sensitive_pn.xml
 
-# World APN list
+# World APN list (skip if product already installs product/etc/apns-conf.xml)
+ifeq ($(filter %:$(TARGET_COPY_OUT_PRODUCT)/etc/apns-conf.xml,$(PRODUCT_COPY_FILES)),)
 PRODUCT_PACKAGES += \
     apns-conf.xml
+endif
 
 # Telephony packages
 PRODUCT_PACKAGES += \
@@ -25,6 +27,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     net.tethering.noprovisioning=true
 
-# Disable mobile data by default
+# Disable mobile data by default unless Blaze overrides it
+ifeq ($(wildcard vendor/blaze/config/blaze_base.mk),)
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.com.android.mobiledata=false
+endif
