@@ -16,3 +16,22 @@ prebuilt_addon_d {
     name: "50-lineage.sh",
     src: "bin/50-lineage.sh",
 }
+
+prebuilt_apex {
+    name: "com.android.vndk.v30",
+    src: "vndk30/com.android.vndk.v30.apex",
+    filename: "com.android.vndk.v30.apex",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
+    name: "compatibility_matrix.5.xml",
+    src: "vndk30/compatibility_matrix.5.xml",
+    sub_dir: "vintf",
+}
+
+prebuilt_etc {
+    name: "compatibility_matrix.6.xml",
+    src: "vndk30/compatibility_matrix.6.xml",
+    sub_dir: "vintf",
+}

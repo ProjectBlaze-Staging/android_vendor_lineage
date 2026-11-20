@@ -25,4 +25,14 @@ TARGET_NO_KERNEL_OVERRIDE := true
 PRODUCT_NAME := lineage_gsi_arm64
 PRODUCT_DEVICE := generic_arm64
 
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.blaze.is_gsi=true
+
+PRODUCT_PACKAGES += \
+    com.android.vndk.v30 \
+    compatibility_matrix.5.xml \
+    compatibility_matrix.6.xml \
+    SettingsIntelligence \
+    update_engine_client
+
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS :=
