@@ -4,6 +4,7 @@ export LLVM_AOSP_PREBUILTS_VERSION="${CLANG_VERSION}"
 RUST_VERSION=$(grep 'RustDefaultVersion =' ${ANDROID_BUILD_TOP}/build/soong/rust/config/global.go | awk '{print $3}' | awk -F '"' '{print $2}')
 export RUST_AOSP_PREBUILTS_VERSION="${RUST_VERSION}"
 
+if [ ! -f "${ANDROID_BUILD_TOP}/vendor/blaze/build/envsetup.sh" ]; then
 # check to see if the supplied product is one we can build
 function check_product()
 {
@@ -66,6 +67,7 @@ function breakfast()
 }
 
 alias bib=breakfast
+fi
 
 function eat()
 {
