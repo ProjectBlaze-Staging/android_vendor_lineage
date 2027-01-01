@@ -6,6 +6,7 @@
 export S=/system
 export C=/postinstall/tmp/backupdir
 export V=24
+export BLAZE_V=5
 
 export ADDOND_VERSION=3
 
@@ -56,7 +57,7 @@ if [ ! -r /product/etc/build.prop ] && [ ! -r /system/build.prop ]; then
   echo "Backup/restore is not possible. Partition is probably empty"
   return 1
 fi
-if ! grep -q -E "^ro\.lineage\.version=$V\.|^ro\.blaze\.version=BlazeAOSP-5\." /product/etc/build.prop /system/build.prop; then
+if ! grep -q -E "^ro\.lineage\.version=$V\.|^ro\.blaze\.version=BlazeAOSP-$BLAZE_V\." /product/etc/build.prop /system/build.prop 2>/dev/null; then
   echo "Backup/restore is not possible. Incompatible ROM version: $V"
   return 2
 fi
